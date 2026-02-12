@@ -1,0 +1,48 @@
+services:
+  api:
+    build: .
+    container_name: crud_api
+    env_file:
+      - .env
+    environment:
+      RUNNING_IN_DOCKER: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+  test:
+    build: .
+    env_file:
+      - .env
+    environment:
+      RUNNING_IN_DOCKER: "1"
+      PYTHONPATH: /app
+    volumes:
+      - .:/app
+    command: pytest -q
+
+  db:
+    image: postgres:16
+    container_name: crud_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: crud_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d crud_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+
+
