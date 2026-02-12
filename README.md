@@ -6,7 +6,7 @@ API com autenticação JWT e tarefas vinculadas ao usuário autenticado.
 
 ## Testes
 
-Executar via Docker Compose (recomendado para portfólio/vaga):
+Executar via Docker Compose:
 
 ```bash
 docker compose run --rm test
